@@ -1,0 +1,13 @@
+{
+  "name": "strive-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Strive site and live firewall engine on Robinhood Chain mainnet",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.14"
+  }
+}

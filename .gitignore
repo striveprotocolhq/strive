@@ -1,0 +1,15 @@
+node_modules/
+server/data/
+*.env
+.env*
+*.key
+*.pem
+.playwright-mcp/
+_unused/
+coded.html
+index-images.html
+script.js
+styles.css
+server.js
+assets/hero/bg.jpg
+assets/hero/layout.json
