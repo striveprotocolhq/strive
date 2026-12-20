@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/banner.png" alt="Strive — the firewall between an AI agent and its wallet" width="100%"></p>
+<p align="center"><img src="https://striveprotocol.run/assets/brand-banner.png" alt="Strive — the firewall between an AI agent and its wallet" width="100%"></p>
 
 <p align="center">
   <a href="https://striveprotocol.run"><b>striveprotocol.run</b></a> ·
