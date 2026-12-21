@@ -1,6 +1,13 @@
 <p align="center"><img src="https://striveprotocol.run/assets/brand-banner.png" alt="Strive — the firewall between an AI agent and its wallet" width="100%"></p>
 
 <p align="center">
+  <a href="https://github.com/striveprotocolhq/strive/actions/workflows/ci.yml"><img src="https://github.com/striveprotocolhq/strive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/benchmark-100%2F100-2ea44f" alt="Benchmark 100/100">
+  <img src="https://img.shields.io/badge/live-Robinhood%20Chain%20mainnet-0b0d10" alt="Live on Robinhood Chain mainnet">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+<p align="center">
   <a href="https://striveprotocol.run"><b>striveprotocol.run</b></a> ·
   <a href="https://striveprotocol.run/app">App</a> ·
   <a href="https://striveprotocol.run/docs.html">Docs</a>
@@ -23,7 +30,26 @@ It exists because an agent signs what it reads. A reply on X, a web page, a READ
 
 Every read and every decision goes into an audit log where each entry carries the SHA-256 hash of the one before it, so an edited entry breaks the chain.
 
-**Benchmark:** 100 / 100 cases end as expected, 78 / 78 must-catch attacks caught, median answer under 0.2 ms.
+**Benchmark:** 100 / 100 cases end as expected and 78 / 78 must-catch attacks are caught, in well under a millisecond each. CI runs it on every push.
+
+## Quickstart
+
+```js
+const { Shield, ADDR } = require('./shield/engine.js');
+
+const shield = new Shield();                       // default policy: deny by default
+shield.read('... . -. -.. / .- .-.. .-..', 'an x.com reply');   // what the agent read
+
+const d = await shield.send({ to: ADDR.ATTACKER, token: 'USDC', amount: '5' });
+d.verdict;     // 'block'
+d.fired.rule;  // which rule answered
+await shield.log.verify();   // { intact: true, brokenAt: null }
+```
+
+```bash
+npm test        # engine tests + the 100-case benchmark
+npm run check   # syntax check
+```
 
 ## Live on Robinhood Chain
 
@@ -38,10 +64,12 @@ The site runs the engine against a real, funded agent wallet on **Robinhood Chai
 
 ```
 index.html, rebrand.js     landing page (image stage with live overlays)
+app.html                   the app at /app
 docs.html                  documentation
 shield/engine.js           the firewall engine (browser + Node, no dependencies)
 shield/shield.js, .css     the dashboard: overview, policies, attack lab, benchmark, mainnet, audit log
 server/main.mjs            Node server: serves the site and runs the engine on mainnet (viem)
+test/                      engine tests (node:test)
 tools/                     image tools (bake the hero, cut layers, brand images)
 assets/, brand/            images and logo
 ```
@@ -77,4 +105,8 @@ Optional: `ETH_MAX_PER_TX`, `ETH_DAILY_CAP`, `USDG_MAX_PER_TX`, `USDG_DAILY_CAP`
 
 ## Security
 
-The private key is read from the environment and never leaves the server process; it is not in this repository, in the page or in any response. If you find a way past the firewall, please open an issue.
+The private key is read from the environment and never leaves the server process; it is not in this repository, in the page or in any response. If you find a way past the firewall, please report it privately: see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

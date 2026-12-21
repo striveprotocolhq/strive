@@ -1,0 +1,17 @@
+{
+  "name": "strive",
+  "version": "0.1.0",
+  "description": "The firewall between an AI agent and its wallet. Scans, traces, simulates and checks every transaction before it is signed.",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://striveprotocol.run",
+  "repository": { "type": "git", "url": "git+https://github.com/striveprotocolhq/strive.git" },
+  "bugs": { "url": "https://github.com/striveprotocolhq/strive/issues" },
+  "keywords": ["ai-agents", "wallet-security", "prompt-injection", "firewall", "ethereum", "robinhood-chain"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check shield/engine.js && node --check shield/shield.js && node --check rebrand.js && node --check server/main.mjs",
+    "start": "npm --prefix server start"
+  }
+}

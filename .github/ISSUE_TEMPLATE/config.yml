@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a bypass or vulnerability (private)
+    url: https://github.com/striveprotocolhq/strive/security/advisories/new
+    about: A way to make the agent pay where it should not. Please report it privately.
+  - name: Try the app
+    url: https://striveprotocol.run/app
+    about: Run the engine in your browser, or try to rob the live wallet.

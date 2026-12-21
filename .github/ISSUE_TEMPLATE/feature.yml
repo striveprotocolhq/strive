@@ -1,0 +1,16 @@
+name: Feature or new rule
+description: An attack Strive should catch, an encoding it should unwrap, or anything else to add.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: For a new rule, describe what the agent reads and what it would be tricked into sending.
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: The verdict it should end in
+      placeholder: Allow, Needs approval or Block, and why.
