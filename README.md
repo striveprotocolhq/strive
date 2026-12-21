@@ -60,6 +60,10 @@ The site runs the engine against a real, funded agent wallet on **Robinhood Chai
 - Limits: 0.0001 ETH a send, 0.0005 ETH a day, 5 tries a minute, a gas reserve that is never spent.
 - An injection the agent reads holds every payment for 10 minutes until the owner approves.
 
+## Your own wallet
+
+Connect any browser wallet (MetaMask, Rabby, Coinbase Wallet and others, found through EIP-6963) and send from it through Strive. Before your wallet asks you to sign, Strive scans the text that gave you the address, checks whether the address came from it or is new to you, simulates the send twice on mainnet and applies a per-send limit. Strive never sees your keys: the signature happens in your wallet.
+
 ## Repository
 
 ```
@@ -67,7 +71,8 @@ index.html, rebrand.js     landing page (image stage with live overlays)
 app.html                   the app at /app
 docs.html                  documentation
 shield/engine.js           the firewall engine (browser + Node, no dependencies)
-shield/shield.js, .css     the dashboard: overview, policies, attack lab, benchmark, mainnet, audit log
+shield/shield.js, .css     the app: overview, policies, attack lab, benchmark, mainnet, audit log
+shield/wallet.js           connect wallet (EIP-6963) on Robinhood Chain, no dependencies
 server/main.mjs            Node server: serves the site and runs the engine on mainnet (viem)
 test/                      engine tests (node:test)
 tools/                     image tools (bake the hero, cut layers, brand images)

@@ -14,4 +14,6 @@ First public release.
   engine and two `eth_call` simulations before it is signed. Allowlist,
   per-send and daily caps, rate limits, a gas reserve, an injection hold
   that survives restarts.
-- Tests and CI on Node 20 and 22.
+- **Connect wallet** (EIP-6963): send from your own wallet through Strive.
+  It scans, traces and simulates the send on mainnet before you sign.
+- Tests and CI on Node 22 and 24.

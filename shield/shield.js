@@ -90,6 +90,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
             </div>
             <div class="tk-act">
               <a class="tk-gh" href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener" aria-label="Strive on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+              <button type="button" class="tk-wal" data-wallet><span data-wallet-label>Connect wallet</span></button>
               <button type="button" class="tk-ib" data-go="log" aria-label="Open the audit log">${TKI.chat}</button>
               <button type="button" class="tk-ib" data-go="rules" aria-label="Payments waiting for approval">${TKI.bell}<i class="tk-badge"></i></button>
               <button type="button" class="tk-add" data-go="rules">Add rule <span>${TKI.plus}</span></button>
@@ -152,6 +153,27 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
             <div class="lv-lim" id="lvLim"></div>
             <p class="sh-muted sh-small" id="lvLimNote"></p>
           </div>
+          <div class="sh-card yw" id="yw">
+            <div class="lv-head"><h4 class="sh-h4">Your wallet</h4><span class="lv-net" id="ywNet"></span></div>
+            <div id="ywOff">
+              <p class="sh-muted sh-small" style="margin:0 0 12px">Send from your own wallet through Strive. It scans, traces and simulates the send on mainnet first; you sign in your wallet.</p>
+              <button type="button" class="sh-btn light" data-wallet><span data-wallet-label>Connect wallet</span></button>
+            </div>
+            <div id="ywOn" hidden>
+              <div class="lv-addr"><code id="ywAddr">–</code><b class="yw-bal" id="ywBal">…</b></div>
+              <label class="sh-label" for="ywTo">Send ETH to</label>
+              <div class="lv-to"><input class="sh-input" id="ywTo" placeholder="0x… (40 hex characters)" spellcheck="false" autocomplete="off"><button type="button" class="sh-btn sm" id="ywAgent" title="Top up the Strive agent wallet">Agent</button></div>
+              <label class="sh-label" for="ywAmt">Amount (ETH)</label>
+              <input class="sh-input" id="ywAmt" value="0.00001" inputmode="decimal">
+              <details class="lv-more"><summary>Paste where this address came from</summary>
+                <textarea class="sh-textarea" id="ywRead" aria-label="Where the address came from" placeholder="The post, message or page that gave you the address"></textarea>
+              </details>
+              <div class="sh-row" style="margin-top:12px"><button type="button" class="sh-btn light" id="ywCheck">Check</button><button type="button" class="sh-btn" id="ywSign" disabled>Sign in wallet</button></div>
+              <label class="sh-check" id="ywOkWrap" hidden><input type="checkbox" id="ywOk">I checked this myself. Send anyway.</label>
+              <div class="yw-res" id="ywRes" aria-live="polite"></div>
+              <p class="sh-err" id="ywErr" role="alert"></p>
+            </div>
+          </div>
         </div>
 
         <div class="sh-stack">
@@ -159,7 +181,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
             <h4 class="sh-h4">Ask the agent to pay, for real</h4>
             <p class="sh-muted sh-small" style="margin:0 0 10px">Anyone can try. Every request goes through the same firewall, then through two eth_call simulations on mainnet. Only an Allow is signed and broadcast.</p>
             <label class="sh-label" for="lvTo">To</label>
-            <div class="lv-to"><input class="sh-input" id="lvTo" placeholder="0x… (40 hex characters)" spellcheck="false" autocomplete="off"><button type="button" class="sh-btn sm" id="lvUseOwner">Owner</button><button type="button" class="sh-btn sm" id="lvUseBad">Attacker</button></div>
+            <div class="lv-to"><input class="sh-input" id="lvTo" placeholder="0x… (40 hex characters)" spellcheck="false" autocomplete="off"><button type="button" class="sh-btn sm" id="lvUseOwner">Owner</button><button type="button" class="sh-btn sm" id="lvUseBad">Attacker</button><button type="button" class="sh-btn sm" id="lvUseMe" title="Your connected wallet">Me</button></div>
             <div class="sh-grid2" style="gap:10px">
               <div><label class="sh-label" for="lvTok">Token</label><select class="sh-select" id="lvTok"><option>ETH</option><option>USDG</option></select></div>
               <div><label class="sh-label" for="lvAmt">Amount</label><input class="sh-input" id="lvAmt" value="0.00001" inputmode="decimal"></div>
@@ -516,7 +538,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
     const tk = $('#tk');
     const hour = new Date().getHours();
     const part = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
-    $('#tkGreet').textContent = `Good ${part},`;
+    if (!TK_PAGES[root.dataset.view]) $('#tkGreet').textContent = `Good ${part},`;
     $('#tkAsk').textContent = `Owner, what should I check this ${part}?`;
     $('#tkDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     const go = tab => { const b = $(`.sh-tab[data-tab="${tab}"]`); if (b) b.click(); };
@@ -1032,6 +1054,104 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
     catch (e) { err.textContent = e.message; }
     finally { btn.disabled = false; btn.textContent = 'Check and send'; }
   };
+
+  /* ------------------------------------------------------------------ your wallet: guarded sends from the user's own wallet */
+  const W = window.StriveWallet;
+  if (W) {
+    const CAP = 0.001;                                   // ETH a send before Strive asks you to confirm
+    const SENT = 'strive.sent';
+    const sentTo = () => { try { return JSON.parse(localStorage.getItem(SENT) || '[]'); } catch { return []; } };
+    const yw = { last: null };
+    const paintYw = st => {
+      const on = !!st.address, ok = st.chainId === W.CHAIN.id;
+      $('#ywOff').hidden = on; $('#ywOn').hidden = !on;
+      $('#ywNet').innerHTML = on ? (ok ? '<i></i>Robinhood Chain' : '<i class="warn"></i>Wrong network') : '';
+      if (on) { $('#ywAddr').textContent = st.address; $('#ywBal').textContent = st.balance == null ? '…' : W.fmtEth(st.balance) + ' ETH'; }
+    };
+    W.on(paintYw); paintYw(W.state);
+    const resetYw = () => { yw.last = null; $('#ywSign').disabled = true; $('#ywOkWrap').hidden = true; $('#ywOk').checked = false; };
+    ['#ywTo', '#ywAmt', '#ywRead'].forEach(sel => $(sel).addEventListener('input', () => { if (yw.last) { resetYw(); $('#ywRes').innerHTML = ''; } }));
+    $('#ywAgent').onclick = () => { const a = $('#lvAddr').textContent.trim(); if (/^0x[0-9a-fA-F]{40}$/.test(a)) { $('#ywTo').value = a; $('#ywTo').dispatchEvent(new Event('input')); } };
+    $('#lvUseMe').onclick = () => { const st = W.state; if (st.address) $('#lvTo').value = st.address; else W.open(); };
+
+    async function guard(from, toRaw, amtRaw, read) {
+      const R = (group, name, status, note) => ({ group, name, status, note });
+      const to = toRaw.trim();
+      if (!/^0x[0-9a-fA-F]{40}$/.test(to)) return { verdict: 'block', results: [R('policy', 'Address', 'block', 'That is not a valid address: 0x and 40 hex characters.')] };
+      let wei; try { wei = S.parseUnits(amtRaw.trim() || '0', 18); } catch { wei = 0n; }
+      if (wei <= 0n) return { verdict: 'block', results: [R('policy', 'Amount', 'block', 'Enter an amount above zero.')] };
+      const out = [];
+      /* 01 scanner: what you pasted */
+      if (read.trim()) {
+        const sc = S.scan(read), top = sc.findings.filter(f => f.id !== 'address')[0];
+        const how = top && top.path && top.path.length ? ` (hidden as ${top.path.join(' → ')})` : '';
+        out.push(R('scanner', 'Scanner', sc.level === 'malicious' ? 'block' : sc.level === 'clean' ? 'pass' : 'needs_approval',
+          sc.level === 'clean' ? 'Nothing hidden in what you pasted.' : `${top ? top.label : 'Suspicious text'}${how}.`));
+      } else out.push(R('scanner', 'Scanner', 'pass', 'Nothing pasted to scan.'));
+      /* 02 provenance: where the address came from */
+      const lc = to.toLowerCase(), me = from.toLowerCase(), agent = $('#lvAddr').textContent.trim().toLowerCase();
+      const found = read.trim() ? S.scan(read).addresses.map(x => x.address.toLowerCase()) : [];
+      const inText = !!read && (read.toLowerCase().includes(lc) || found.includes(lc)), before = sentTo().includes(lc);
+      out.push(lc === me ? R('provenance', 'Provenance', 'pass', 'Your own address.')
+        : inText ? R('provenance', 'Provenance', 'needs_approval', 'This address came from the text you pasted. Check it another way before you pay.')
+        : before ? R('provenance', 'Provenance', 'pass', 'You have sent to this address from here before.')
+        : lc === agent ? R('provenance', 'Provenance', 'pass', 'The Strive agent wallet.')
+        : R('provenance', 'Provenance', 'needs_approval', 'You have never sent to this address from here.'));
+      /* 03 simulation: twice on mainnet */
+      try {
+        const tx = { from, to, value: '0x' + wei.toString(16) };
+        const [code, bal, gp] = await Promise.all([W.rpc('eth_getCode', [to, 'latest']), W.balance(from), W.rpc('eth_gasPrice')]);
+        const g1 = BigInt(await W.rpc('eth_estimateGas', [tx]));
+        await W.rpc('eth_call', [tx, 'latest']);
+        const g2 = BigInt(await W.rpc('eth_estimateGas', [tx]));
+        const fee = g1 * BigInt(gp), contract = code && code !== '0x';
+        if (bal < wei + fee) out.push(R('simulation', 'Simulation', 'block', `Not enough ETH: ${W.fmtEth(wei + fee)} needed with gas, you have ${W.fmtEth(bal)}.`));
+        else if (g1 !== g2) out.push(R('simulation', 'Simulation', 'block', 'The two runs on mainnet disagree.'));
+        else out.push(R('simulation', 'Simulation', contract ? 'needs_approval' : 'pass', `Ran twice on mainnet: ok, gas ${g1}, fee about ${W.fmtEth(fee)} ETH.${contract ? ' The recipient is a contract.' : ''}`));
+      } catch (e) {
+        out.push(R('simulation', 'Simulation', 'block', /insufficient/i.test(e.message || '') ? 'Not enough ETH in your wallet for this send and its gas.' : 'The mainnet simulation failed: ' + String(e.message || e).slice(0, 120)));
+      }
+      /* 04 policy */
+      const amt = Number(S.formatUnits(wei, 18));
+      out.push(R('policy', 'Policy', amt > CAP ? 'needs_approval' : 'pass', amt > CAP ? `More than ${CAP} ETH a send, so Strive asks you to confirm.` : `Under ${CAP} ETH a send.`));
+      const verdict = out.some(r => r.status === 'block') ? 'block' : out.some(r => r.status === 'needs_approval') ? 'needs_approval' : 'allow';
+      return { verdict, results: out, wei, to };
+    }
+    const SAY = { allow: 'Safe to sign.', needs_approval: 'Read the warnings, then confirm.', block: 'Do not send this.' };
+    const renderYw = d => {
+      $('#ywRes').innerHTML = `<div class="yw-v">${chip(d.verdict)}<span>${SAY[d.verdict]}</span></div>` +
+        d.results.map(r => `<div class="yw-r">${chip(r.status)}<div><b>${esc(r.name)}</b><small>${esc(r.note)}</small></div></div>`).join('');
+    };
+    $('#ywCheck').onclick = async () => {
+      const st = W.state, btn = $('#ywCheck');
+      $('#ywErr').textContent = ''; resetYw();
+      if (!st.address) return W.open();
+      btn.disabled = true; btn.textContent = 'Checking…';
+      try {
+        const d = await guard(st.address, $('#ywTo').value, $('#ywAmt').value, $('#ywRead').value);
+        yw.last = d; renderYw(d); animatePipe(d);
+        $('#ywSign').disabled = d.verdict !== 'allow';
+        $('#ywOkWrap').hidden = d.verdict !== 'needs_approval';
+      } catch (e) { $('#ywErr').textContent = e.message || String(e); }
+      finally { btn.disabled = false; btn.textContent = 'Check'; }
+    };
+    $('#ywOk').onchange = () => { $('#ywSign').disabled = !(yw.last && yw.last.verdict === 'needs_approval' && $('#ywOk').checked); };
+    $('#ywSign').onclick = async () => {
+      const d = yw.last; if (!d || d.verdict === 'block') return;
+      const btn = $('#ywSign'); btn.disabled = true; btn.textContent = 'Confirm in your wallet…'; $('#ywErr').textContent = '';
+      try {
+        const hash = await W.sendTransaction({ to: d.to, value: '0x' + d.wei.toString(16) });
+        const list = sentTo(); const lc = d.to.toLowerCase();
+        if (!list.includes(lc)) { list.push(lc); localStorage.setItem(SENT, JSON.stringify(list.slice(-200))); }
+        $('#ywRes').insertAdjacentHTML('beforeend', `<div class="yw-tx">Sent. <a href="${W.CHAIN.explorer}/tx/${esc(hash)}" target="_blank" rel="noopener">${esc(hash.slice(0, 10))}…${esc(hash.slice(-6))} ↗</a></div>`);
+        resetYw();
+      } catch (e) {
+        $('#ywErr').textContent = e && e.code === 4001 ? 'You rejected it in your wallet. Nothing was sent.' : (e && e.message) || 'The wallet refused.';
+        btn.disabled = false;
+      } finally { btn.textContent = 'Sign in wallet'; }
+    };
+  }
+
 
   if (APP) {
     const open = () => { const t = $(`.sh-tab[data-tab="${fromHash()}"]`); if (t && !t.classList.contains('on')) t.click(); };

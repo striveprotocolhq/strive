@@ -811,3 +811,26 @@ body.sh-app { margin: 0; background: #08090b; }
   .tk-gh span { display: none; }
   .tk-gh { padding: 0 9px; }
 }
+
+/* ---------------------------------------------------------------- connect wallet */
+.tk-wal { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: rgba(255,255,255,.06); color: #eef0f4; font: inherit; font-size: 12.5px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: background .15s; white-space: nowrap; }
+.tk-wal:hover { background: rgba(255,255,255,.12); }
+.tk-wal span { display: inline-flex; align-items: center; gap: 7px; }
+.sh .lv-net i.warn { background: #f2a531; }
+.sh .yw .lv-addr { align-items: center; }
+.sh .yw .lv-addr code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh .yw-bal { flex: none; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: #eef0f4; }
+.sh .yw #ywAmt { margin-bottom: 4px; }
+.sh .yw-res:empty { display: none; }
+.sh .yw-res { margin-top: 12px; display: grid; gap: 8px; }
+.sh .yw-v { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; color: #eef0f4; }
+.sh .yw-r { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid var(--tk-line, #23262d); border-radius: 10px; background: #0d0f12; }
+.sh .yw-r .sh-chip { flex: none; margin-top: 1px; }
+.sh .yw-r b { display: block; font-size: 12.5px; font-weight: 500; color: #eef0f4; }
+.sh .yw-r small { display: block; font-size: 12px; line-height: 1.45; color: #aab0ba; }
+.sh .yw-tx { padding: 10px 12px; border-radius: 10px; background: rgba(34,197,94,.1); color: #86efac; font-size: 13px; }
+.sh .yw-tx a { color: #eef0f4; }
+.sh #ywOn .sh-row { gap: 8px; }
+
+/* the hidden attribute always wins over display rules */
+.sh [hidden] { display: none !important; }

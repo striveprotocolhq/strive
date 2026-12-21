@@ -37,8 +37,7 @@
       erase: [], // the background is a clean photo now (assets/hero/bg-city.jpg, graded by tools/bake-hero.js)
       text: [
         { x: 320, y: 46, html: 'Strive', size: 42, weight: 600, color: '#f6f1ea', shadow: true, href: '#hero' },
-        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="#membership">Plans</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
-        { cx: 2003, y: 56, w: 120, html: 'Docs', size: 22, color: '#e2dcd4', href: 'docs.html' },
+        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="docs.html">Docs</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
         { cx: 1288, y: 282, w: 1300, html: 'Your agent can pay.<br>It can’t be robbed.', size: 98, weight: 600, color: C.cream, lh: 1.06, shadow: true, tag: 'h1' },
         { cx: 1288, y: 530, w: 1100, html: 'Strive is the firewall between an AI agent and its wallet. Every transaction is<br>scanned, traced, simulated and checked against your policy before it is signed.', size: 25, color: '#ece6dd', lh: 1.5, shadow: true },
         { cx: 1288, y: 1381, w: 1300, html: '<span style="color:#7f7a73">Works with</span>&nbsp;&nbsp; TYPESCRIPT SDK &nbsp;·&nbsp; PYTHON &nbsp;·&nbsp; CLAUDE CODE · MCP &nbsp;·&nbsp; HTTP API &nbsp;·&nbsp; ANY EVM CHAIN', size: 19, color: '#a7a199' },
@@ -46,6 +45,7 @@
       buttons: [
         { box: [1066, 643, 1275, 710], text: 'Try to rob it', size: 23, style: 'dark', tab: 'rob' },
         { box: [1300, 643, 1509, 710], text: 'How it works', size: 23, style: 'ghost', href: '#product' },
+        { box: [1832, 43, 2052, 93], text: 'Connect wallet', size: 20, style: 'ghost', wallet: true },
         { box: [2070, 43, 2255, 93], text: 'Open the app', size: 20, style: 'dark', href: 'app' },
       ],
       // Layers, back to front. Assets come from assets/hero/ (cut from the original photo);
@@ -142,36 +142,6 @@
         { box: [1276, 925, 1617, 1170], r: 18, html: controlsHTML(), interactive: true },
       ],
     },
-    membership: {
-      erase: [[1170, 102, 1406, 158], [860, 168, 1716, 470], [482, 552, 962, 752], [1052, 552, 1532, 752], [1622, 552, 2102, 752],
-              [519, 838, 962, 1048], [1090, 838, 1532, 1048], [1660, 838, 2102, 1048], [600, 1101, 835, 1134], [1170, 1101, 1405, 1134], [476, 1298, 1205, 1428]],
-      pills: [{ cx: 1288, y: 108, text: '04 / PLANS' }],
-      text: [
-        { cx: 1288, y: 186, w: 1400, html: 'Choose the plan<br>that fits your agents.', size: 88, weight: 600, color: C.cream, lh: 1.08, tag: 'h2' },
-        { cx: 1288, y: 400, w: 1000, html: 'Same engine on every plan. Plans differ in how many agents<br>you protect and how you approve.', size: 24, color: C.muted, lh: 1.55 },
-        ...[[487, 'Developer', 'For one agent on a testnet.', '$0'], [1058, 'Team', 'For agents that pay on mainnet.', '$49'], [1628, 'Enterprise', 'For funds, exchanges and platforms.', '$249']]
-          .flatMap(([x, n, d, p]) => [
-            { x, y: 560, html: n, size: 50, weight: 600, color: C.cream, tag: 'h3' },
-            { x, y: 623, html: d, size: 21, color: C.muted },
-            { x, y: 678, html: `${p}<span style="font-size:.42em;font-weight:400;color:#a9a39b"> / mo</span>`, size: 66, weight: 600, color: C.cream, tnum: true },
-          ]),
-        ...[[524, ['1 agent, testnet chains', 'All four checks, <span data-bind="rules">15</span> rules', 'Local hash-chained audit log', 'TypeScript, Python, MCP']],
-            [1095, ['Up to 10 agents, any EVM chain', 'Shared policies with history', 'Audit log export', 'Approvals by email' + SOON, 'Webhooks' + SOON]],
-            [1666, ['Unlimited agents', 'Custom rules and log retention', 'Dedicated support engineer', 'Self-hosted engine' + SOON, 'SSO, multi-person approval' + SOON]]]
-          .flatMap(([x, items]) => items.map((t, i) => ({ x, y: 843 + i * 43, html: t, size: 21.5, color: '#e4ddd3' }))),
-        { x: 482, y: 1307, html: 'Humans approve. Strive explains.', size: 36, weight: 600, color: C.text, tag: 'h3' },
-        { x: 482, y: 1362, html: 'Every hold shows the rule that fired and why. Approve or reject<br>in one click, and the audit log records who decided.', size: 21.5, color: C.muted, lh: 1.5 },
-      ],
-      buttons: [
-        { box: [487, 1087, 947, 1147], text: 'Start building', size: 21.5, style: 'outline', href: 'docs.html#quickstart' },
-        { box: [1058, 1087, 1518, 1147], text: 'Choose Team', size: 21.5, style: 'outline', href: '#cta' },
-        { box: [1628, 1087, 2088, 1147], text: 'Talk to us', size: 21.5, style: 'light', href: '#cta' },
-      ],
-      panels: [
-        { box: [1762, 1328, 1913, 1399], r: 16, html: `<div class="rw-chip">${icon('users', 26)}<div><b><span data-bind="pendingN">1</span> waiting</b><small>for approval</small></div></div>` },
-        { box: [1926, 1328, 2094, 1399], r: 16, light: true, html: '<div class="rw-chip rw-chip-c">Review it</div>', tab: 'rules' },
-      ],
-    },
     cta: {
       erase: [[905, 118, 1672, 392], [1320, 452, 1526, 487], [1655, 405, 1900, 532], [895, 524, 1445, 618], [1446, 544, 1662, 600], [1305, 740, 1350, 822],
               [378, 912, 505, 978], [380, 974, 705, 1010], [378, 1032, 730, 1098], [865, 963, 1105, 1222], [1537, 963, 1765, 1178], [838, 1300, 1742, 1390]],
@@ -186,7 +156,7 @@
         { x: 384, y: 980, html: 'The firewall for agent wallets.', size: 20, color: '#555' },
         { x: 384, y: 1046, html: '<span class="rw-code rw-code-light">$ npm i @strive/sdk</span>', size: 18, color: '#1f1f1f' },
         footLink(871, 970, 'Scanner', '#capabilities'), footLink(871, 1014, 'Provenance', '#capabilities'), footLink(871, 1058, 'Simulation', '#capabilities'),
-        footLink(871, 1103, 'Policy', '#capabilities'), footLink(871, 1147, 'Pricing', '#membership'), footLink(871, 1191, 'Security', 'docs.html#security'),
+        footLink(871, 1103, 'Policy', '#capabilities'), footLink(871, 1147, 'App', 'app'), footLink(871, 1191, 'Security', 'docs.html#security'),
         footLink(1543, 970, 'Docs', 'docs.html'), footLink(1543, 1014, 'Benchmark', null, 'bench'), footLink(1543, 1058, 'Quickstart', 'docs.html#quickstart'),
         footLink(1543, 1103, 'Rules', 'docs.html#rules'), footLink(1543, 1147, 'Developer API', 'docs.html#api'),
         { cx: 1288, y: 1305, w: 1300, html: 'Strive is software, not a bank or a custodian. It signs only what your policy allows, with your own signer.', size: 16.5, color: '#4a4a4a' },
@@ -338,6 +308,7 @@
     const [x1, y1, x2, y2] = b.box, el = document.createElement('a');
     el.className = 'rw rw-btn rw-btn-' + b.style; el.textContent = b.text;
     el.href = b.href || (b.tab ? 'app#' + b.tab : 'app');
+    if (b.wallet) { el.href = '#'; el.dataset.wallet = ''; el.setAttribute('role', 'button'); }
     Object.assign(el.style, { left: x1 + 'px', top: y1 + 'px', width: (x2 - x1) + 'px', height: (y2 - y1) + 'px', fontSize: b.size + 'px' });
     return el;
   }

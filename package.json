@@ -8,7 +8,7 @@
   "repository": { "type": "git", "url": "git+https://github.com/striveprotocolhq/strive.git" },
   "bugs": { "url": "https://github.com/striveprotocolhq/strive/issues" },
   "keywords": ["ai-agents", "wallet-security", "prompt-injection", "firewall", "ethereum", "robinhood-chain"],
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
     "check": "node --check shield/engine.js && node --check shield/shield.js && node --check rebrand.js && node --check server/main.mjs",
