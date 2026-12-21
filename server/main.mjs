@@ -24,7 +24,7 @@ const CHAIN = defineChain({
   rpcUrls: { default: { http: [RPC_URL] } }, blockExplorers: { default: { name: 'Blockscout', url: EXPLORER } },
 });
 const USDG = '0x5fc5360d0400a0fd4f2af552add042d716f1d168';
-const pub = createPublicClient({ chain: CHAIN, transport: rpcHttp(RPC_URL, { timeout: 15000, retryCount: 2 }) });
+const pub = createPublicClient({ chain: CHAIN, transport: rpcHttp(RPC_URL, { timeout: 15000, retryCount: 4, retryDelay: 400 }) });
 const KEY = (ENV.AGENT_PRIVATE_KEY || '').trim();
 const account = /^0x[0-9a-fA-F]{64}$/.test(KEY) ? privateKeyToAccount(KEY) : null;
 const wallet = account ? createWalletClient({ account, chain: CHAIN, transport: rpcHttp(RPC_URL, { timeout: 20000 }) }) : null;
@@ -117,11 +117,17 @@ const ERC20_BAL = a => '0x70a08231' + a.replace(/^0x/, '').padStart(64, '0');
 let chainCache = { at: 0, v: null };
 async function chainState(force = false) {
   if (!force && chainCache.v && Date.now() - chainCache.at < 4000) return chainCache.v;
-  const [block, gasPrice, eth, usdgRaw] = await Promise.all([
+  let parts;
+  try { parts = await Promise.all([
     pub.getBlockNumber(), pub.getGasPrice(),
     AGENT ? pub.getBalance({ address: AGENT }) : 0n,
     AGENT ? pub.call({ to: USDG, data: ERC20_BAL(AGENT) }).then(r => BigInt(r.data || '0x0')).catch(() => 0n) : 0n,
-  ]);
+  ]); } catch (e) {
+    // a busy RPC must never leak its raw error; page views fall back to the last good read
+    if (!force && chainCache.v) return chainCache.v;
+    throw httpErr(503, 'The Robinhood Chain RPC is busy right now. Nothing was sent. Try again in a few seconds.');
+  }
+  const [block, gasPrice, eth, usdgRaw] = parts;
   chainCache = { at: Date.now(), v: { block, gasPrice, eth, usdg: usdgRaw } };
   return chainCache.v;
 }
@@ -235,7 +241,7 @@ async function liveApprove(id, approve) {
 }
 
 /* ------------------------------------------------------------------ http */
-const httpErr = (code, msg) => Object.assign(new Error(msg), { code });
+const httpErr = (code, msg) => Object.assign(new Error(msg), { code, expose: true });
 const hashIp = ip => crypto.createHash('sha256').update('strive:' + ip).digest('hex').slice(0, 10);
 const hits = new Map();
 function limited(ip, kind, max, windowMs) {
@@ -335,7 +341,7 @@ http.createServer(async (req, res) => {
   const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
   if (url.pathname.startsWith('/api/')) {
     try { await api(req, res, url, ip); }
-    catch (e) { if (!res.headersSent) send(res, e.code && e.code < 600 ? e.code : 500, { error: e.code && e.code < 500 ? e.message : 'The engine hit an error.' }); if (!e.code || e.code >= 500) console.error(e); }
+    catch (e) { const code = e.expose ? e.code : 500; if (!res.headersSent) send(res, code, { error: e.expose ? e.message : 'The engine hit an error. Nothing was sent.' }); if (!e.expose) console.error(e); }
     return;
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
