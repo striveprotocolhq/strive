@@ -37,7 +37,7 @@
       erase: [], // the background is a clean photo now (assets/hero/bg-city.jpg, graded by tools/bake-hero.js)
       text: [
         { x: 320, y: 46, html: 'Strive', size: 42, weight: 600, color: '#f6f1ea', shadow: true, href: '#hero' },
-        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="#shield">Engine</a><a href="#membership">Plans</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
+        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="#membership">Plans</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
         { cx: 2003, y: 56, w: 120, html: 'Docs', size: 22, color: '#e2dcd4', href: 'docs.html' },
         { cx: 1288, y: 282, w: 1300, html: 'Your agent can pay.<br>It can’t be robbed.', size: 98, weight: 600, color: C.cream, lh: 1.06, shadow: true, tag: 'h1' },
         { cx: 1288, y: 530, w: 1100, html: 'Strive is the firewall between an AI agent and its wallet. Every transaction is<br>scanned, traced, simulated and checked against your policy before it is signed.', size: 25, color: '#ece6dd', lh: 1.5, shadow: true },
@@ -46,7 +46,7 @@
       buttons: [
         { box: [1066, 643, 1275, 710], text: 'Try to rob it', size: 23, style: 'dark', tab: 'rob' },
         { box: [1300, 643, 1509, 710], text: 'How it works', size: 23, style: 'ghost', href: '#product' },
-        { box: [2070, 43, 2255, 93], text: 'Run the engine', size: 20, style: 'dark', href: '#shield' },
+        { box: [2070, 43, 2255, 93], text: 'Open the app', size: 20, style: 'dark', href: 'app' },
       ],
       // Layers, back to front. Assets come from assets/hero/ (cut from the original photo);
       // move or resize them with x / y / w / h, or add rotate (deg) and scale.
@@ -145,7 +145,7 @@
     membership: {
       erase: [[1170, 102, 1406, 158], [860, 168, 1716, 470], [482, 552, 962, 752], [1052, 552, 1532, 752], [1622, 552, 2102, 752],
               [519, 838, 962, 1048], [1090, 838, 1532, 1048], [1660, 838, 2102, 1048], [600, 1101, 835, 1134], [1170, 1101, 1405, 1134], [476, 1298, 1205, 1428]],
-      pills: [{ cx: 1288, y: 108, text: '05 / PLANS' }],
+      pills: [{ cx: 1288, y: 108, text: '04 / PLANS' }],
       text: [
         { cx: 1288, y: 186, w: 1400, html: 'Choose the plan<br>that fits your agents.', size: 88, weight: 600, color: C.cream, lh: 1.08, tag: 'h2' },
         { cx: 1288, y: 400, w: 1000, html: 'Same engine on every plan. Plans differ in how many agents<br>you protect and how you approve.', size: 24, color: C.muted, lh: 1.55 },
@@ -309,8 +309,7 @@
   function linkify(el, t) {
     if (!t.href && !t.tab) return el;
     const a = document.createElement('a');
-    a.href = t.href || '#shield';
-    if (t.tab) a.dataset.openTab = t.tab;
+    a.href = t.href || (t.tab ? 'app#' + t.tab : 'app');
     a.className = el.className + ' rw-link';
     a.style.cssText = el.style.cssText;
     a.innerHTML = el.innerHTML;
@@ -338,7 +337,7 @@
   function buttonEl(b) {
     const [x1, y1, x2, y2] = b.box, el = document.createElement('a');
     el.className = 'rw rw-btn rw-btn-' + b.style; el.textContent = b.text;
-    el.href = b.href || '#shield'; if (b.tab) el.dataset.openTab = b.tab;
+    el.href = b.href || (b.tab ? 'app#' + b.tab : 'app');
     Object.assign(el.style, { left: x1 + 'px', top: y1 + 'px', width: (x2 - x1) + 'px', height: (y2 - y1) + 'px', fontSize: b.size + 'px' });
     return el;
   }
@@ -348,7 +347,7 @@
     const bot = sample(P, [x1 + 24, y2c - inset - 6, x2 - 24, y2c - inset], p.light);
     const el = document.createElement(p.tab ? 'a' : 'div');
     el.className = 'rw-panel' + (p.light ? ' rw-panel-light' : '') + (p.interactive || p.tab ? ' rw-live' : '');
-    if (p.tab) { el.href = '#shield'; el.dataset.openTab = p.tab; }
+    if (p.tab) el.href = 'app#' + p.tab;
     Object.assign(el.style, { left: x1 + 'px', top: y1 + 'px', width: (x2 - x1) + 'px', height: (y2 - y1) + 'px', borderRadius: p.r + 'px', background: `linear-gradient(${top}, ${bot})` });
     el.innerHTML = p.html;
     return el;
@@ -489,7 +488,7 @@
         : `<div class="ph-row"><span class="ph-ic" style="color:${col};background:${col}1f">${icon(ic, 16)}</span><span class="ph-row-t">${esc(d.intent.title)}<small>${label} · ${esc(d.fired.rule)}</small></span></div>`;
     };
     const pick = [0, 8, 3, 10, 9].map(i => results[i]);
-    bind('activity', e => { e.innerHTML = `<div class="rw-act-h"><span>Recent decisions</span><a href="#shield" data-open-tab="log" class="rw-link">Open audit log →</a></div><div class="rw-thead"><span>Request</span><span>Amount</span><span>Verdict</span></div>${pick.slice(0, 4).map(r => row(r, true)).join('')}`; });
+    bind('activity', e => { e.innerHTML = `<div class="rw-act-h"><span>Recent decisions</span><a href="app#audit-log" class="rw-link">Open audit log →</a></div><div class="rw-thead"><span>Request</span><span>Amount</span><span>Verdict</span></div>${pick.slice(0, 4).map(r => row(r, true)).join('')}`; });
     bind('phList', e => { e.innerHTML = pick.slice(0, 3).map(r => row(r, false)).join(''); });
 
     bind('provPanel', e => {
@@ -521,11 +520,6 @@
   document.addEventListener('click', e => {
     const ctl = e.target.closest('.rw-ctl');
     if (ctl) { state[ctl.dataset.ctl] = !state[ctl.dataset.ctl]; ctl.setAttribute('aria-checked', String(state[ctl.dataset.ctl])); refresh(); return; }
-    const a = e.target.closest('[data-open-tab]');
-    if (a) {
-      const tab = document.querySelector(`.sh-tab[data-tab="${a.dataset.openTab}"]`);
-      if (tab) { e.preventDefault(); tab.click(); document.getElementById('shield').scrollIntoView({ behavior: 'smooth' }); }
-    }
   });
 
   Promise.all(Object.keys(PAGE).map(build)).then(async () => {

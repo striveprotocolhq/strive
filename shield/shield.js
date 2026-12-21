@@ -78,7 +78,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
         </div>
         <div class="tk-top">
           <nav class="tk-nav" aria-label="Dashboard">
-            <span class="tk-brand"><svg viewBox="470 320 260 260" fill="currentColor" aria-hidden="true"><path d="M500 333H717L694 403H604L717 519V567H660L483 383Z"/><path d="M508 496H596L576 567H483Z"/></svg>Strive</span>
+            <a class="tk-brand" href="./" aria-label="Strive home"><svg viewBox="470 320 260 260" fill="currentColor" aria-hidden="true"><path d="M500 333H717L694 403H604L717 519V567H660L483 383Z"/><path d="M508 496H596L576 567H483Z"/></svg>Strive</a>
             <div class="tk-links">
               <button type="button" data-go="overview" class="on" aria-current="page">Dashboard</button>
               <button type="button" data-go="rules">Policies</button>
@@ -89,6 +89,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
               <button type="button" data-go="how">How it works</button>
             </div>
             <div class="tk-act">
+              <a class="tk-gh" href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener" aria-label="Strive on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
               <button type="button" class="tk-ib" data-go="log" aria-label="Open the audit log">${TKI.chat}</button>
               <button type="button" class="tk-ib" data-go="rules" aria-label="Payments waiting for approval">${TKI.bell}<i class="tk-badge"></i></button>
               <button type="button" class="tk-add" data-go="rules">Add rule <span>${TKI.plus}</span></button>
@@ -412,6 +413,11 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
     $('#tkLead').textContent = p ? p[3] : 'Every send is scanned, simulated and checked against your rules before it is signed.';
   }
 
+  /* ------------------------------------------------------------------ app page routing */
+  const APP = document.body.classList.contains('sh-app');
+  const SLUG = { rules: 'policies', rob: 'attack-lab', bench: 'benchmark', live: 'mainnet', log: 'audit-log', how: 'how-it-works' };
+  const fromHash = () => { const h = location.hash.slice(1); return Object.keys(SLUG).find(k => SLUG[k] === h || k === h) || 'overview'; };
+
   /* ------------------------------------------------------------------ tabs */
   $$('.sh-tab').forEach(b => b.addEventListener('click', () => {
     $$('.sh-tab').forEach(x => x.classList.toggle('on', x === b));
@@ -421,6 +427,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
     if (b.dataset.tab === 'log') renderLog();
     if (b.dataset.tab === 'live') liveOpen(); else liveClose();
     if (b.dataset.tab !== pipeTab) { pipeTab = b.dataset.tab; resetPipe(); }
+    if (APP) { const h = SLUG[b.dataset.tab] ? '#' + SLUG[b.dataset.tab] : location.pathname; if (location.hash !== (SLUG[b.dataset.tab] ? '#' + SLUG[b.dataset.tab] : '')) history.replaceState(null, '', h); document.title = (TK_PAGES[b.dataset.tab] ? TK_PAGES[b.dataset.tab][1] : 'Dashboard') + ' · Strive'; }
   }));
 
   /* ------------------------------------------------------------------ pipeline animation */
@@ -1025,4 +1032,10 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
     catch (e) { err.textContent = e.message; }
     finally { btn.disabled = false; btn.textContent = 'Check and send'; }
   };
+
+  if (APP) {
+    const open = () => { const t = $(`.sh-tab[data-tab="${fromHash()}"]`); if (t && !t.classList.contains('on')) t.click(); };
+    open();
+    window.addEventListener('hashchange', open);
+  }
 })();

@@ -309,11 +309,12 @@ async function api(req, res, url, ip) {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
-const PUBLIC = /^\/(index\.html|docs\.html|rebrand\.js|favicon\.ico|robots\.txt|assets\/[\w./-]+|shield\/[\w.-]+\.(js|css))$/;
+const PUBLIC = /^\/(index\.html|docs\.html|app\.html|rebrand\.js|favicon\.ico|robots\.txt|assets\/[\w./-]+|shield\/[\w.-]+\.(js|css))$/;
 function serveStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === '/') p = '/index.html';
   if (p === '/docs') p = '/docs.html';
+  if (p === '/app' || p === '/app/') p = '/app.html';
   if (!PUBLIC.test(p) || p.includes('..')) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('Not found'); }
   const file = path.join(WEB_DIR, p);
   fs.stat(file, (err, st) => {

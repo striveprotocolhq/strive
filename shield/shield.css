@@ -791,3 +791,23 @@
   .sh .tk-ib { display: none; }
   .sh .tk-hello { font-size: 34px; }
 }
+
+/* ---------------------------------------------------------------- the app page (app.html): the dashboard is the page */
+body.sh-app { margin: 0; background: #08090b; }
+.sh-app #shield { padding: 0 !important; }
+.sh-app #shield .sh-wrap { max-width: none; padding: 0; }
+.sh-app #shield .sh-head, .sh-app #shield .tk-chrome { display: none; }
+.sh-app #shield .tk { border-radius: 0; border: 0; box-shadow: none; margin: 0 !important; }
+.sh-app .tk-brand { color: inherit; text-decoration: none; }
+.tk-gh { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 9px; color: #d3d6dc; text-decoration: none; font-size: 12.5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: background .15s, color .15s; }
+.tk-gh:hover { color: #fff; background: rgba(255,255,255,.07); }
+.tk-gh svg { width: 16px; height: 16px; }
+@media (min-width: 1100px) and (min-height: 640px) {
+  .sh-app #shield .sh-wrap { height: 100dvh; }
+  .sh-app #shield .sh-wrap > .tk { margin-top: 0 !important; }
+}
+@media (max-width: 1100px) {
+  .sh-app #shield .sh-wrap { padding: 0; }
+  .tk-gh span { display: none; }
+  .tk-gh { padding: 0 9px; }
+}
