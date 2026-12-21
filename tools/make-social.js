@@ -1,6 +1,5 @@
 // Renders the share and social images from the logo mark:
 //   brand/social-preview.png  1280 x 640   GitHub social preview (link cards)
-//   brand/x-header.png        1500 x 500   X (Twitter) header
 //   brand/x-avatar.png         400 x 400   X profile picture
 // Run: node tools/make-social.js
 const { createCanvas, Path2D } = require('@napi-rs/canvas');
@@ -54,19 +53,7 @@ const save = (c, name) => fs.writeFileSync(path.join(OUT, name), c.toBuffer('ima
   g.fillStyle = SKY; g.font = `500 24px ${SANS}`; g.textAlign = 'right'; g.fillText('striveprotocol.run', W - 80, 571); g.textAlign = 'left';
   save(c, 'social-preview.png'); }
 
-/* X header: 1500 x 500. The profile photo covers the bottom-left, and phones crop
-   the top and bottom, so the message sits centre-right inside the middle band. */
-{ const W = 1500, H = 500, c = createCanvas(W, H), g = c.getContext('2d');
-  backdrop(g, W, H, W * 0.18, H * 1.05, W * 0.55);
-  mark(g, 1290, 250, 300, 'rgba(255,255,255,.06)');
-  const x = 560;
-  g.fillStyle = CREAM; g.font = `600 64px ${SANS}`;
-  g.fillText('Your agent can pay.', x, 205); g.fillText('It can’t be robbed.', x, 280);
-  g.fillStyle = MUTED; g.font = `400 25px ${SANS}`;
-  g.fillText('The firewall between an AI agent and its wallet.', x + 2, 330);
-  chips(g, x + 2, 358, 19);
-  g.fillStyle = SKY; g.font = `500 22px ${SANS}`; g.fillText('striveprotocol.run', x + 2, 448);
-  save(c, 'x-header.png'); }
+/* The X header (brand/x-header.png) has its own script: tools/make-x-header.js */
 
 /* X profile picture: 400 x 400, same art as the GitHub avatar */
 { const N = 400, c = createCanvas(N, N), g = c.getContext('2d');
@@ -76,4 +63,4 @@ const save = (c, name) => fs.writeFileSync(path.join(OUT, name), c.toBuffer('ima
   mark(g, N / 2, N / 2, N * 0.56, '#ffffff');
   save(c, 'x-avatar.png'); }
 
-console.log('brand/social-preview.png brand/x-header.png brand/x-avatar.png');
+console.log('brand/social-preview.png brand/x-avatar.png');
