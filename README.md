@@ -10,7 +10,8 @@
 <p align="center">
   <a href="https://striveprotocol.run"><b>striveprotocol.run</b></a> ·
   <a href="https://striveprotocol.run/app">App</a> ·
-  <a href="https://striveprotocol.run/docs.html">Docs</a>
+  <a href="https://striveprotocol.run/docs.html">Docs</a> ·
+  <a href="https://x.com/Striveprotocol">X</a>
 </p>
 
 # Strive

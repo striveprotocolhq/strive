@@ -37,7 +37,7 @@
       erase: [], // the background is a clean photo now (assets/hero/bg-city.jpg, graded by tools/bake-hero.js)
       text: [
         { x: 320, y: 46, html: 'Strive', size: 42, weight: 600, color: '#f6f1ea', shadow: true, href: '#hero' },
-        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="docs.html">Docs</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
+        { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="docs.html">Docs</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Striveprotocol" target="_blank" rel="noopener">X</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
         { cx: 1288, y: 282, w: 1300, html: 'Your agent can pay.<br>It can’t be robbed.', size: 98, weight: 600, color: C.cream, lh: 1.06, shadow: true, tag: 'h1' },
         { cx: 1288, y: 530, w: 1100, html: 'Strive is the firewall between an AI agent and its wallet. Every transaction is<br>scanned, traced, simulated and checked against your policy before it is signed.', size: 25, color: '#ece6dd', lh: 1.5, shadow: true },
         { cx: 1288, y: 1381, w: 1300, html: '<span style="color:#7f7a73">Works with</span>&nbsp;&nbsp; TYPESCRIPT SDK &nbsp;·&nbsp; PYTHON &nbsp;·&nbsp; CLAUDE CODE · MCP &nbsp;·&nbsp; HTTP API &nbsp;·&nbsp; ANY EVM CHAIN', size: 19, color: '#a7a199' },
@@ -158,10 +158,10 @@
         footLink(871, 970, 'Scanner', '#capabilities'), footLink(871, 1014, 'Provenance', '#capabilities'), footLink(871, 1058, 'Simulation', '#capabilities'),
         footLink(871, 1103, 'Policy', '#capabilities'), footLink(871, 1147, 'App', 'app'), footLink(871, 1191, 'Security', 'docs.html#security'),
         footLink(1543, 970, 'Docs', 'docs.html'), footLink(1543, 1014, 'Benchmark', null, 'bench'), footLink(1543, 1058, 'Quickstart', 'docs.html#quickstart'),
-        footLink(1543, 1103, 'Rules', 'docs.html#rules'), footLink(1543, 1147, 'Developer API', 'docs.html#api'),
+        footLink(1543, 1103, 'Rules', 'docs.html#rules'), footLink(1543, 1147, 'Developer API', 'docs.html#api'), footLink(1543, 1191, 'X · @Striveprotocol', 'https://x.com/Striveprotocol'),
         { cx: 1288, y: 1305, w: 1300, html: 'Strive is software, not a bank or a custodian. It signs only what your policy allows, with your own signer.', size: 16.5, color: '#4a4a4a' },
-        { cx: 1288, y: 1330, w: 1300, html: 'The engine on this site runs in your browser on a simulated wallet. No real funds are involved.', size: 16.5, color: '#4a4a4a' },
-        { cx: 1288, y: 1362, w: 1300, html: '© 2026 Strive Technology Inc. All rights reserved.', size: 16.5, color: '#4a4a4a' },
+        { cx: 1288, y: 1330, w: 1300, html: 'The engine in the app runs in your browser on a simulated wallet. The Mainnet page guards a real, capped wallet on Robinhood Chain.', size: 16.5, color: '#4a4a4a' },
+        { cx: 1288, y: 1362, w: 1300, html: '© 2026 Strive', size: 16.5, color: '#4a4a4a' },
       ],
       buttons: [
         { box: [1029, 436, 1279, 501], text: 'Try to rob it', size: 22, style: 'light', tab: 'rob' },
