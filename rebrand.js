@@ -32,6 +32,8 @@
 
   /* ================================================================ copy & components, per image */
   const footLink = (x, y, t, href, tab) => ({ x, y, html: t, size: 20, color: '#1f1f1f', href, tab });
+  const SOCIAL = '<a href="https://x.com/Striveprotocol" target="_blank" rel="noopener" aria-label="Strive on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>' +
+    '<a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener" aria-label="Strive on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>';
   const PAGE = {
     hero: {
       erase: [], // the background is a clean photo now (assets/hero/bg-city.jpg, graded by tools/bake-hero.js)
@@ -40,7 +42,7 @@
         { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="docs.html">Docs</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Striveprotocol" target="_blank" rel="noopener">X</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
         { cx: 1288, y: 282, w: 1300, html: 'Your agent can pay.<br>It can’t be robbed.', size: 98, weight: 600, color: C.cream, lh: 1.06, shadow: true, tag: 'h1' },
         { cx: 1288, y: 530, w: 1100, html: 'Strive is the firewall between an AI agent and its wallet. Every transaction is<br>scanned, traced, simulated and checked against your policy before it is signed.', size: 25, color: '#ece6dd', lh: 1.5, shadow: true },
-        { cx: 1288, y: 1381, w: 1300, html: '<span style="color:#7f7a73">Works with</span>&nbsp;&nbsp; TYPESCRIPT SDK &nbsp;·&nbsp; PYTHON &nbsp;·&nbsp; CLAUDE CODE · MCP &nbsp;·&nbsp; HTTP API &nbsp;·&nbsp; ANY EVM CHAIN', size: 19, color: '#a7a199' },
+        { cx: 1288, y: 1381, w: 1300, html: '<span style="color:#7f7a73">Runs in</span>&nbsp;&nbsp; ANY BROWSER &nbsp;·&nbsp; NODE.JS &nbsp;·&nbsp; HTTP API &nbsp;·&nbsp; ROBINHOOD CHAIN &nbsp;·&nbsp; EIP-6963 WALLETS', size: 19, color: '#a7a199' },
       ],
       buttons: [
         { box: [1066, 643, 1275, 710], text: 'Try to rob it', size: 23, style: 'dark', tab: 'rob' },
@@ -144,21 +146,29 @@
     },
     cta: {
       erase: [[905, 118, 1672, 392], [1320, 452, 1526, 487], [1655, 405, 1900, 532], [895, 524, 1445, 618], [1446, 544, 1662, 600], [1305, 740, 1350, 822],
-              [378, 912, 505, 978], [380, 974, 705, 1010], [378, 1032, 730, 1098], [865, 963, 1105, 1222], [1537, 963, 1765, 1178], [838, 1300, 1742, 1390]],
+              [378, 912, 505, 978], [380, 974, 705, 1010], [378, 1032, 730, 1098], [865, 963, 1105, 1222], [1537, 963, 1765, 1178], [838, 1300, 1742, 1390],
+              [372, 1108, 540, 1172], [1196, 916, 1330, 960], [1196, 962, 1360, 1222], [1868, 916, 1950, 960], [1868, 962, 2060, 1180]],
       text: [
         { cx: 1288, y: 140, w: 1200, html: 'Test it on<br>your agent.', size: 88, weight: 600, color: '#f6f1ea', lh: 1.04, shadow: true, tag: 'h2' },
-        { cx: 1288, y: 338, w: 1000, html: 'Point your agent at Strive on a testnet, then try to rob it<br>yourself. Every decision lands in the audit log.', size: 22, color: '#a19c95', lh: 1.6 },
-        { x: 1668, y: 420, html: '<span class="rw-box">Claude Code · MCP<br><span style="color:#8d8881;font-family:JetBrains Mono,monospace;font-size:.85em">npx @strive/mcp</span></span>', size: 18, color: '#ece8e2', lh: 1.5 },
-        { x: 1010, y: 548, html: '<span class="rw-code">$ npm i @strive/sdk</span>', size: 19, color: '#ece8e2' },
+        { cx: 1288, y: 338, w: 1000, html: 'Run the engine in your browser, then try to rob the live<br>wallet on mainnet. Every decision lands in the audit log.', size: 22, color: '#a19c95', lh: 1.6 },
+        { x: 1668, y: 420, html: '<span class="rw-box">Open source · MIT<br><span style="color:#8d8881;font-family:JetBrains Mono,monospace;font-size:.85em">no dependencies</span></span>', href: 'https://github.com/striveprotocolhq/strive', size: 18, color: '#ece8e2', lh: 1.5 },
+        { x: 1010, y: 550, html: '<span class="rw-code">striveprotocolhq/strive</span>', size: 17, color: '#ece8e2', href: 'https://github.com/striveprotocolhq/strive' },
         { x: 1300, y: 551, html: 'Keys never leave<br>your own signer.', size: 16.5, color: '#8d8881', lh: 1.45 },
         { x: 1316, y: 748, html: 'Strive', size: 24, weight: 700, color: '#4a4a4a', vertical: true },
         { x: 384, y: 921, html: 'Strive', size: 46, weight: 600, color: '#151515', href: '#hero' },
         { x: 384, y: 980, html: 'The firewall for agent wallets.', size: 20, color: '#555' },
-        { x: 384, y: 1046, html: '<span class="rw-code rw-code-light">$ npm i @strive/sdk</span>', size: 18, color: '#1f1f1f' },
+        { x: 384, y: 1046, html: '<span class="rw-code rw-code-light">striveprotocolhq/strive</span>', size: 18, color: '#1f1f1f', href: 'https://github.com/striveprotocolhq/strive' },
+        { x: 384, y: 1118, html: SOCIAL, size: 30, color: '#151515', cls: 'rw-social' },
         footLink(871, 970, 'Scanner', '#capabilities'), footLink(871, 1014, 'Provenance', '#capabilities'), footLink(871, 1058, 'Simulation', '#capabilities'),
         footLink(871, 1103, 'Policy', '#capabilities'), footLink(871, 1147, 'App', 'app'), footLink(871, 1191, 'Security', 'docs.html#security'),
         footLink(1543, 970, 'Docs', 'docs.html'), footLink(1543, 1014, 'Benchmark', null, 'bench'), footLink(1543, 1058, 'Quickstart', 'docs.html#quickstart'),
-        footLink(1543, 1103, 'Rules', 'docs.html#rules'), footLink(1543, 1147, 'Developer API', 'docs.html#api'), footLink(1543, 1191, 'X · @Striveprotocol', 'https://x.com/Striveprotocol'),
+        footLink(1543, 1103, 'Rules', 'docs.html#rules'), footLink(1543, 1147, 'Developer API', 'docs.html#api'),
+        { x: 1206, y: 924, html: 'Project', size: 22, weight: 500, color: '#151515' },
+        footLink(1206, 970, 'GitHub', 'https://github.com/striveprotocolhq/strive'), footLink(1206, 1014, 'Changelog', 'https://github.com/striveprotocolhq/strive/blob/main/CHANGELOG.md'), footLink(1206, 1058, 'Releases', 'https://github.com/striveprotocolhq/strive/releases'),
+        footLink(1206, 1103, 'Contributing', 'https://github.com/striveprotocolhq/strive/blob/main/CONTRIBUTING.md'), footLink(1206, 1147, 'Brand assets', 'https://github.com/striveprotocolhq/strive/tree/main/brand'), footLink(1206, 1191, 'X · @Striveprotocol', 'https://x.com/Striveprotocol'),
+        { x: 1878, y: 924, html: 'Trust', size: 22, weight: 500, color: '#151515' },
+        footLink(1878, 970, 'Security policy', 'https://github.com/striveprotocolhq/strive/blob/main/SECURITY.md'), footLink(1878, 1014, 'Report a bypass', 'https://github.com/striveprotocolhq/strive/security/advisories/new'),
+        footLink(1878, 1058, 'Audit log', null, 'audit-log'), footLink(1878, 1103, 'License (MIT)', 'https://github.com/striveprotocolhq/strive/blob/main/LICENSE'),
         { cx: 1288, y: 1305, w: 1300, html: 'Strive is software, not a bank or a custodian. It signs only what your policy allows, with your own signer.', size: 16.5, color: '#4a4a4a' },
         { cx: 1288, y: 1330, w: 1300, html: 'The engine in the app runs in your browser on a simulated wallet. The Mainnet page guards a real, capped wallet on Robinhood Chain.', size: 16.5, color: '#4a4a4a' },
         { cx: 1288, y: 1362, w: 1300, html: '© 2026 Strive', size: 16.5, color: '#4a4a4a' },
@@ -281,6 +291,7 @@
     const a = document.createElement('a');
     a.href = t.href || (t.tab ? 'app#' + t.tab : 'app');
     a.className = el.className + ' rw-link';
+    if (/^https?:/.test(a.href) && !a.href.startsWith(location.origin)) { a.target = '_blank'; a.rel = 'noopener'; }
     a.style.cssText = el.style.cssText;
     a.innerHTML = el.innerHTML;
     return a;

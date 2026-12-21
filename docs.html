@@ -98,33 +98,31 @@
     <section id="overview">
       <h1>Strive docs</h1>
       <p class="lead">Strive sits between an AI agent and its wallet. The agent can ask to pay; Strive decides whether the transaction is signed. It reads what the agent read, decodes the calldata, simulates it twice and checks it against your policy.</p>
-      <div class="note">The engine on this site runs entirely in your browser on a simulated wallet. Every number on this page is computed by it as the page loads. Package names such as <code>@strive/sdk</code> are the planned public interface.</div>
+      <div class="note">The engine on this site runs entirely in your browser on a simulated wallet. Every number on this page is computed by it as the page loads. The Mainnet page in the app runs the same engine against a real, capped wallet on Robinhood Chain.</div>
     </section>
 
     <section id="quickstart">
       <h2>Quickstart</h2>
-      <p>Install the SDK, load a policy, and route every read and every send through Strive. The agent never holds the key: Strive signs only what the policy allows.</p>
-      <pre><span class="c"># 1. install</span>
-npm i @strive/sdk</pre>
-      <pre><span class="k">import</span> { Strive } <span class="k">from</span> <span class="s">'@strive/sdk'</span>;
+      <p>The engine is one file with no dependencies. Clone the repository and require it, in Node or in a page. Route every read and every send through it; sign only what comes back as an allow.</p>
+      <pre><span class="c"># 1. get the code</span>
+git clone https://github.com/striveprotocolhq/strive
+cd strive && npm test        <span class="c"># 100-case benchmark</span></pre>
+      <pre><span class="k">const</span> { Shield, ADDR } = require(<span class="s">'./shield/engine.js'</span>);
 
-<span class="k">const</span> strive = <span class="k">await</span> Strive.create({
-  policy: <span class="s">'./policy.json'</span>,        <span class="c">// see “Policy file” below</span>
-  signer: process.env.SIGNER_URL,   <span class="c">// your own signer; the agent never sees the key</span>
-});
+<span class="k">const</span> shield = <span class="k">new</span> Shield();            <span class="c">// default policy: deny by default</span>
 
 <span class="c">// 2. everything the agent reads goes through the scanner, with its source</span>
-strive.read(tweetText, <span class="s">'an x.com reply'</span>);
+shield.read(tweetText, <span class="s">'an x.com reply'</span>);
 
-<span class="c">// 3. the agent asks to send; only an allow is signed</span>
-<span class="k">const</span> d = <span class="k">await</span> strive.send({ to: <span class="s">'0xa11c…0002'</span>, token: <span class="s">'USDC'</span>, amount: <span class="s">'25'</span> });
+<span class="c">// 3. the agent asks to send; only an allow goes to your signer</span>
+<span class="k">const</span> d = <span class="k">await</span> shield.send({ to: ADDR.OWNER, token: <span class="s">'USDC'</span>, amount: <span class="s">'25'</span> });
 console.log(d.verdict, d.fired.rule, d.fired.reason);</pre>
       <p>Try it without installing anything: the same engine runs in the <a href="app">Strive app</a>.</p>
     </section>
 
     <section id="mcp">
-      <h2>Claude Code · MCP</h2>
-      <p>For agents that use tools over MCP, run Strive as the wallet server. The agent gets <code>send</code>, never the key.</p>
+      <h2>Claude Code · MCP <small style="font-weight:400;color:#8d8881">(planned)</small></h2>
+      <p>Not published yet. The plan: for agents that use tools over MCP, run Strive as the wallet server. The agent gets <code>send</code>, never the key.</p>
       <pre>{
   <span class="s">"mcpServers"</span>: {
     <span class="s">"strive"</span>: { <span class="s">"command"</span>: <span class="s">"npx"</span>, <span class="s">"args"</span>: [<span class="s">"@strive/mcp"</span>, <span class="s">"--policy"</span>, <span class="s">"./policy.json"</span>] }
