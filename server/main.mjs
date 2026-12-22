@@ -49,6 +49,34 @@ function persist() {
   }).catch(e => console.error('persist failed', e.message));
 }
 
+/* ------------------------------------------------------------------ site settings (CA bar), edited from /admin */
+const SITE_FILE = path.join(DATA_DIR, 'site.json');
+const SITE_DEFAULT = { ticker: '$STRIVE', ca: '', chain: '', buyUrl: '', chartUrl: '', launch: '', showBar: true, updatedAt: null };
+let site = (() => { try { return { ...SITE_DEFAULT, ...JSON.parse(fs.readFileSync(SITE_FILE, 'utf8')) }; } catch { return { ...SITE_DEFAULT }; } })();
+const CA_RE = /^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/;   // an EVM address or a Solana-style base58 mint
+function cleanUrl(v, field) {
+  v = String(v || '').trim(); if (!v) return '';
+  let u; try { u = new URL(v); } catch { throw httpErr(400, field + ' must be a full https:// link.'); }
+  if (u.protocol !== 'https:') throw httpErr(400, field + ' must start with https://.');
+  return u.toString().slice(0, 300);
+}
+function siteUpdate(b) {
+  const next = { ...site };
+  if ('ticker' in b) { const t = String(b.ticker || '').trim(); if (!/^\$?[A-Za-z0-9]{1,12}$/.test(t)) throw httpErr(400, 'The ticker is 1 to 12 letters or digits, like $STRIVE.'); next.ticker = t.startsWith('$') ? t : '$' + t; }
+  if ('ca' in b) { const c = String(b.ca || '').trim(); if (c && !CA_RE.test(c)) throw httpErr(400, 'That does not look like a contract address (0x… with 40 hex characters, or a base58 mint).'); next.ca = c; }
+  if ('chain' in b) next.chain = String(b.chain || '').trim().replace(/[<>]/g, '').slice(0, 40);
+  if ('launch' in b) next.launch = String(b.launch || '').trim().replace(/[<>]/g, '').slice(0, 60);
+  if ('buyUrl' in b) next.buyUrl = cleanUrl(b.buyUrl, 'The buy link');
+  if ('chartUrl' in b) next.chartUrl = cleanUrl(b.chartUrl, 'The chart link');
+  if ('showBar' in b) next.showBar = !!b.showBar;
+  next.updatedAt = Date.now();
+  const changed = Object.keys(SITE_DEFAULT).filter(k => k !== 'updatedAt' && next[k] !== site[k]);
+  site = next;
+  fs.writeFileSync(SITE_FILE + '.tmp', JSON.stringify(site)); fs.renameSync(SITE_FILE + '.tmp', SITE_FILE);
+  if (changed.length) { shield.log.append('policy', { summary: 'Site settings changed: ' + changed.join(', ') + (changed.includes('ca') ? (site.ca ? ' (CA ' + site.ca + ')' : ' (CA cleared)') : '') }, Date.now()); persist(); }
+  return site;
+}
+
 /* ------------------------------------------------------------------ the firewall, on real balances */
 function policyFor(ownerAddr) {
   return {
@@ -310,17 +338,26 @@ async function api(req, res, url, ip) {
     setOwner(b.address); shield.log.append('policy', { summary: `Owner wallet set to ${S.short(owner)}` }, Date.now()); persist();
     return send(res, 200, { owner });
   }
+  if (p === '/api/site' && req.method === 'GET') return send(res, 200, site);
+  if (p.startsWith('/api/admin/')) {
+    if (limited(ip, 'admin', 60, 600000)) throw httpErr(429, 'Too many admin requests. Wait a few minutes.');
+    if (!isOwner(req)) { if (limited(ip, 'authfail', 10, 600000)) throw httpErr(429, 'Too many wrong tokens. Wait ten minutes.'); throw httpErr(401, 'The owner token is missing or wrong.'); }
+    if (p === '/api/admin/check' && req.method === 'POST') return send(res, 200, { ok: true });
+    if (p === '/api/admin/site' && req.method === 'POST') return send(res, 200, siteUpdate(await readBody(req)));
+    throw httpErr(404, 'Unknown admin call.');
+  }
   if (p === '/api/health') return send(res, 200, { ok: true, live: !!account });
   throw httpErr(404, 'No such endpoint.');
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
-const PUBLIC = /^\/(index\.html|docs\.html|app\.html|rebrand\.js|favicon\.ico|robots\.txt|assets\/[\w./-]+|shield\/[\w.-]+\.(js|css))$/;
+const PUBLIC = /^\/(index\.html|docs\.html|app\.html|admin\.html|rebrand\.js|favicon\.ico|robots\.txt|assets\/[\w./-]+|shield\/[\w.-]+\.(js|css))$/;
 function serveStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === '/') p = '/index.html';
   if (p === '/docs') p = '/docs.html';
   if (p === '/app' || p === '/app/') p = '/app.html';
+  if (p === '/admin' || p === '/admin/') p = '/admin.html';
   if (!PUBLIC.test(p) || p.includes('..')) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('Not found'); }
   const file = path.join(WEB_DIR, p);
   fs.stat(file, (err, st) => {
