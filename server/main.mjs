@@ -30,6 +30,7 @@ const account = /^0x[0-9a-fA-F]{64}$/.test(KEY) ? privateKeyToAccount(KEY) : nul
 const wallet = account ? createWalletClient({ account, chain: CHAIN, transport: rpcHttp(RPC_URL, { timeout: 20000 }) }) : null;
 const AGENT = account ? account.address.toLowerCase() : null;
 const OWNER_TOKEN = (ENV.OWNER_TOKEN || '').trim();
+const ADMIN_PIN = (ENV.ADMIN_PIN || '').trim();   // short PIN for /admin (CA bar only); moving money still needs OWNER_TOKEN
 const GAS_RESERVE = S.parseUnits(ENV.GAS_RESERVE_ETH || '0.00005', 18);
 const lc = a => (a || '').toLowerCase();
 const j = v => JSON.parse(JSON.stringify(v, (k, x) => typeof x === 'bigint' ? x.toString() : x));
@@ -283,6 +284,20 @@ function isOwner(req) {
   const got = String(req.headers['x-owner-token'] || '');
   return OWNER_TOKEN && got.length === OWNER_TOKEN.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(OWNER_TOKEN));
 }
+// /admin accepts the PIN or the owner token. A short PIN is guessable, so wrong tries are counted
+// for everyone together: 5 wrong in 30 minutes locks the admin for 30 minutes.
+let adminFails = [], adminLockUntil = 0;
+const ADMIN_WINDOW = 30 * 60000;
+function adminAuth(req) {
+  if (isOwner(req)) return;   // the long token always works, even during a lock
+  if (Date.now() < adminLockUntil) throw httpErr(429, `Admin is locked after too many wrong PINs. Try again in ${Math.ceil((adminLockUntil - Date.now()) / 60000)} min.`);
+  const pin = String(req.headers['x-admin-pin'] || '');
+  const ok = (ADMIN_PIN && pin.length === ADMIN_PIN.length && crypto.timingSafeEqual(Buffer.from(pin), Buffer.from(ADMIN_PIN)));
+  if (ok) return;
+  const t = Date.now(); adminFails = adminFails.filter(x => t - x < ADMIN_WINDOW); adminFails.push(t);
+  if (adminFails.length >= 5) { adminLockUntil = t + ADMIN_WINDOW; adminFails = []; console.error('admin locked after 5 wrong PINs'); throw httpErr(429, 'Too many wrong PINs. Admin is locked for 30 min.'); }
+  const left = 5 - adminFails.length; throw httpErr(401, `Wrong PIN. ${left} ${left === 1 ? 'try' : 'tries'} left before a 30-minute lock.`);
+}
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let n = 0; const chunks = [];
@@ -341,7 +356,7 @@ async function api(req, res, url, ip) {
   if (p === '/api/site' && req.method === 'GET') return send(res, 200, site);
   if (p.startsWith('/api/admin/')) {
     if (limited(ip, 'admin', 60, 600000)) throw httpErr(429, 'Too many admin requests. Wait a few minutes.');
-    if (!isOwner(req)) { if (limited(ip, 'authfail', 10, 600000)) throw httpErr(429, 'Too many wrong tokens. Wait ten minutes.'); throw httpErr(401, 'The owner token is missing or wrong.'); }
+    adminAuth(req);
     if (p === '/api/admin/check' && req.method === 'POST') return send(res, 200, { ok: true });
     if (p === '/api/admin/site' && req.method === 'POST') return send(res, 200, siteUpdate(await readBody(req)));
     throw httpErr(404, 'Unknown admin call.');

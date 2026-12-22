@@ -120,12 +120,12 @@
 <!-- sign in -->
 <section class="gate" id="gate" hidden>
   <div class="card">
-    <h1>Owner sign-in</h1>
-    <p>Enter the owner token from <span class="mono">/etc/strive/strive.env</span> on the server. It stays in this tab only and is cleared when you close it.</p>
+    <h1>Admin sign-in</h1>
+    <p>Enter the admin PIN. It stays in this tab only and is cleared when you close it. Five wrong tries lock the admin for 30 minutes.</p>
     <form id="gateForm" novalidate>
       <div class="field">
-        <label for="tok">Owner token</label>
-        <input id="tok" type="password" autocomplete="current-password" spellcheck="false" required>
+        <label for="tok">PIN</label>
+        <input id="tok" type="password" inputmode="numeric" autocomplete="current-password" spellcheck="false" required>
         <div class="err" id="tokErr" role="alert"></div>
       </div>
       <button class="btn btn-primary" type="submit" id="gateBtn" style="width:100%">Sign in</button>
@@ -197,11 +197,11 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const short = a => a && a.length > 20 ? a.slice(0, 8) + '…' + a.slice(-6) : (a || '');
   const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? s + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
-  const KEY = 'strive-owner-token';
-  let token = sessionStorage.getItem(KEY) || '', site = null, explorer = 'https://robinhoodchain.blockscout.com';
+  const KEY = 'strive-admin-pin', OKEY = 'strive-owner-token';
+  let token = sessionStorage.getItem(KEY) || '', ownerTok = sessionStorage.getItem(OKEY) || '', site = null, explorer = 'https://robinhoodchain.blockscout.com';
 
   async function api(path, body) {
-    const opt = body ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-owner-token': token }, body: JSON.stringify(body) } : { cache: 'no-store' };
+    const opt = body ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-pin': token, ...(ownerTok ? { 'x-owner-token': ownerTok } : {}) }, body: JSON.stringify(body) } : { cache: 'no-store' };
     const r = await fetch(path, opt); let j = {}; try { j = await r.json(); } catch {}
     if (!r.ok) { const e = new Error(j.error || 'Request failed (' + r.status + ').'); e.status = r.status; throw e; }
     return j;
@@ -212,13 +212,13 @@
   function showPanel() { $('gate').hidden = true; $('panel').hidden = false; $('signOut').hidden = false; loadAll(); }
   $('gateForm').addEventListener('submit', async e => {
     e.preventDefault(); const v = $('tok').value.trim();
-    if (!v) { $('tokErr').textContent = 'Enter the owner token.'; $('tok').setAttribute('aria-invalid', 'true'); return; }
+    if (!v) { $('tokErr').textContent = 'Enter the PIN.'; $('tok').setAttribute('aria-invalid', 'true'); return; }
     $('gateBtn').disabled = true; $('gateBtn').textContent = 'Checking…'; token = v;
     try { await api('/api/admin/check', {}); sessionStorage.setItem(KEY, token); $('tok').value = ''; $('tok').removeAttribute('aria-invalid'); showPanel(); }
     catch (err) { token = ''; $('tokErr').textContent = err.message; $('tok').setAttribute('aria-invalid', 'true'); }
     finally { $('gateBtn').disabled = false; $('gateBtn').textContent = 'Sign in'; }
   });
-  $('signOut').addEventListener('click', () => { sessionStorage.removeItem(KEY); token = ''; showGate(); });
+  $('signOut').addEventListener('click', () => { sessionStorage.removeItem(KEY); sessionStorage.removeItem(OKEY); token = ''; ownerTok = ''; showGate(); });
 
   /* ---------- CA bar */
   const F = ['ticker', 'chain', 'ca', 'launch', 'buyUrl', 'chartUrl'];
@@ -269,10 +269,17 @@
   }
   $('pending').addEventListener('click', async e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
-    const box = b.closest('.item'); box.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    const box = b.closest('.item');
+    if (!ownerTok) {
+      if (box.querySelector('.own')) return box.querySelector('.own input').focus();
+      box.querySelector('.actions').insertAdjacentHTML('beforebegin', '<form class="own field" style="margin-top:12px"><label>Owner token (needed to move funds)</label><div style="display:flex;gap:8px"><input type="password" autocomplete="off" spellcheck="false"><button class="btn btn-ghost btn-sm" type="submit">Use</button></div></form>');
+      const f = box.querySelector('.own'); f.querySelector('input').focus();
+      f.addEventListener('submit', ev => { ev.preventDefault(); const v = f.querySelector('input').value.trim(); if (!v) return; ownerTok = v; sessionStorage.setItem(OKEY, v); f.remove(); b.click(); });
+      return;
+    } box.querySelectorAll('button').forEach(x => { x.disabled = true; });
     b.textContent = b.dataset.act === 'approve' ? 'Sending…' : 'Rejecting…';
     try { const r = await api('/api/live/' + b.dataset.act, { id: b.dataset.id }); box.querySelector('.actions').innerHTML = `<span class="status ${r.status === 'rejected' || r.status === 'blocked' ? 'bad' : 'ok'}">${esc(r.status)}${r.txHash ? ` · <a href="${esc(explorer)}/tx/${esc(r.txHash)}" target="_blank" rel="noopener">tx ↗</a>` : ''}</span>`; setTimeout(loadAll, 4000); }
-    catch (err) { if (err.status === 401) return showGate(err.message); box.querySelector('.actions').insertAdjacentHTML('beforeend', `<span class="status bad">${esc(err.message)}</span>`); box.querySelectorAll('button').forEach(x => { x.disabled = false; }); b.textContent = b.dataset.act === 'approve' ? 'Approve and send' : 'Reject'; }
+    catch (err) { if (err.status === 401) { ownerTok = ''; sessionStorage.removeItem(OKEY); } box.querySelector('.actions').insertAdjacentHTML('beforeend', `<span class="status bad">${esc(err.message)}</span>`); box.querySelectorAll('button').forEach(x => { x.disabled = false; }); b.textContent = b.dataset.act === 'approve' ? 'Approve and send' : 'Reject'; }
   });
   async function loadLog() {
     try {
