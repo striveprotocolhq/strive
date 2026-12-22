@@ -38,7 +38,7 @@
     hero: {
       erase: [], // the background is a clean photo now (assets/hero/bg-city.jpg, graded by tools/bake-hero.js)
       text: [
-        { x: 320, y: 46, html: 'Strive', size: 42, weight: 600, color: '#f6f1ea', shadow: true, href: '#hero' },
+        { x: 320, y: 46, html: 'Strive', size: 42, weight: 600, color: '#f6f1ea', shadow: true, href: '/' },
         { cx: 1288, y: 54, w: 760, html: '<a href="#mission">Problem</a><a href="#capabilities">Checks</a><a href="#product">How it works</a><a href="app">App</a><a href="docs.html">Docs</a><a href="https://github.com/striveprotocolhq/strive" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Striveprotocol" target="_blank" rel="noopener">X</a>', size: 22, color: '#eee8e0', cls: 'rw-nav' },
         { cx: 1288, y: 282, w: 1300, html: 'Your agent can pay.<br>It can’t be robbed.', size: 98, weight: 600, color: C.cream, lh: 1.06, shadow: true, tag: 'h1' },
         { cx: 1288, y: 530, w: 1100, html: 'Strive is the firewall between an AI agent and its wallet. Every transaction is<br>scanned, traced, simulated and checked against your policy before it is signed.', size: 25, color: '#ece6dd', lh: 1.5, shadow: true },
@@ -155,7 +155,7 @@
         { x: 1010, y: 550, html: '<span class="rw-code">striveprotocolhq/strive</span>', size: 17, color: '#ece8e2', href: 'https://github.com/striveprotocolhq/strive' },
         { x: 1300, y: 551, html: 'Keys never leave<br>your own signer.', size: 16.5, color: '#8d8881', lh: 1.45 },
         { x: 1316, y: 748, html: 'Strive', size: 24, weight: 700, color: '#4a4a4a', vertical: true },
-        { x: 384, y: 921, html: 'Strive', size: 46, weight: 600, color: '#151515', href: '#hero' },
+        { x: 384, y: 921, html: 'Strive', size: 46, weight: 600, color: '#151515', href: '/' },
         { x: 384, y: 980, html: 'The firewall for agent wallets.', size: 20, color: '#555' },
         { x: 384, y: 1046, html: '<span class="rw-code rw-code-light">striveprotocolhq/strive</span>', size: 18, color: '#1f1f1f', href: 'https://github.com/striveprotocolhq/strive' },
         { x: 384, y: 1118, html: SOCIAL, size: 30, color: '#151515', cls: 'rw-social' },

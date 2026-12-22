@@ -78,7 +78,7 @@ const fmtMs = ms => ms < 0.1 ? '< 0.1 ms' : ms < 1 ? (ms * 1000).toFixed(0) + ' 
         </div>
         <div class="tk-top">
           <nav class="tk-nav" aria-label="Dashboard">
-            <a class="tk-brand" href="./" aria-label="Strive home"><svg viewBox="470 320 260 260" fill="currentColor" aria-hidden="true"><path d="M500 333H717L694 403H604L717 519V567H660L483 383Z"/><path d="M508 496H596L576 567H483Z"/></svg>Strive</a>
+            <a class="tk-brand" href="/" aria-label="Strive home"><svg viewBox="470 320 260 260" fill="currentColor" aria-hidden="true"><path d="M500 333H717L694 403H604L717 519V567H660L483 383Z"/><path d="M508 496H596L576 567H483Z"/></svg>Strive</a>
             <div class="tk-links">
               <button type="button" data-go="overview" class="on" aria-current="page">Dashboard</button>
               <button type="button" data-go="rules">Policies</button>

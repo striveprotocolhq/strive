@@ -192,12 +192,14 @@
   const W = 2576, H = 1449;
   // Brand mark overlays, same 2576 x 1449 coordinate system: [section, x, y, size, color class, link]
   const MARK = '<svg viewBox="470 320 260 260" fill="currentColor" aria-hidden="true"><path d="M500 333H717L694 403H604L717 519V567H660L483 383Z"/><path d="M508 496H596L576 567H483Z"/></svg>';
-  for (const [id, x, y, size, cls, href] of [['hero', 258, 44, 48, 'light', '#hero'], ['cta', 322, 921, 46, 'dark', '#hero']]) {
+  for (const [id, x, y, size, cls, href] of [['hero', 258, 44, 48, 'light', '/'], ['cta', 322, 921, 46, 'dark', '/']]) {
     const a = document.createElement('a');
     a.className = 'brand-mark ' + cls; a.href = href; a.setAttribute('aria-label', 'Strive home'); a.innerHTML = MARK;
     Object.assign(a.style, { left: x / W * 100 + '%', top: y / H * 100 + '%', width: size / W * 100 + '%', height: size / H * 100 + '%' });
     document.getElementById(id).appendChild(a);
   }
+  // on the homepage itself, the logo scrolls back to the top instead of reloading
+  document.addEventListener('click', e => { const l = e.target.closest('a[href="/"]'); if (l && location.pathname === '/' && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
